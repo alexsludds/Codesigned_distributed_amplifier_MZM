@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+# raw checker output, recreated by the scripts in layout/
+layout/out/lvs*/
+layout/out/drc*/
+layout/out/cells.gds
+render/draft_*

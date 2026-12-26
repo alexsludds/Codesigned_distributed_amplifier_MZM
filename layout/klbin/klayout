@@ -1,0 +1,4 @@
+#!/bin/bash
+# KLayout with a filter_map shim for macOS's Ruby 2.6 (the PDK deck's seal ring table needs it)
+D=$(cd "$(dirname "$0")" && pwd); case " $* " in *" -v "*) exec /Applications/KLayout/klayout.app/Contents/MacOS/klayout "$@";; esac
+exec /Applications/KLayout/klayout.app/Contents/MacOS/klayout -rm "$D/shim.rb" "$@"

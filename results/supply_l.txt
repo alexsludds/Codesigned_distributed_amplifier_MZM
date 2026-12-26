@@ -1,0 +1,8 @@
+typ supply L 30 pH cm ringing mV: 0.018 after 0.8 ns, 0.0039 end (0 GHz at v(ep0))
+typ supply L 30 pH dm ringing mV: 0.003 after 0.8 ns, 0.0038 end (0 GHz at v(en0))
+typ supply L 100 pH cm ringing mV: 0.097 after 0.8 ns, 0.0040 end (4 GHz at v(ep0))
+typ supply L 100 pH dm ringing mV: 0.009 after 0.8 ns, 0.0038 end (0 GHz at v(en0))
+fast supply L 30 pH cm ringing mV: 0.022 after 0.8 ns, 0.0002 end (911 GHz at v(bp4))
+fast supply L 30 pH dm ringing mV: 0.002 after 0.8 ns, 0.0002 end (0 GHz at v(en0))
+fast supply L 100 pH cm ringing mV: 0.085 after 0.8 ns, 0.0016 end (4 GHz at v(bp8))
+fast supply L 100 pH dm ringing mV: 0.014 after 0.8 ns, 0.0002 end (0 GHz at v(en0))

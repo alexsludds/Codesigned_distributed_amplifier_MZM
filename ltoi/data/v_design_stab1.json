@@ -1,0 +1,10 @@
+{
+ "typ dm": "decays (first 217 mV, 0.8 ns 0.000, end 0.0001 mV, 1 GHz at v(cp9))",
+ "fast alt": "decays (first 215 mV, 0.8 ns 0.009, end 0.0001 mV, 204 GHz at v(bp9))",
+ "fast, base loops x1.6 cm": "decays (first 227 mV, 0.8 ns 0.002, end 0.0001 mV, 213 GHz at v(bn11))",
+ "typ, base loops x1.6 dm": "decays (first 213 mV, 0.8 ns 0.001, end 0.0001 mV, 1 GHz at v(cp7))",
+ "fast, emitter ground L x4 alt": "decays (first 215 mV, 0.8 ns 0.009, end 0.0001 mV, 204 GHz at v(bp9))",
+ "fast, supply 100 pH cm": "NOT DECAYED (first 238 mV, 0.8 ns 0.037, end 0.0144 mV, 4 GHz at v(bp8))",
+ "fast, base loops x1.3 dm": "decays (first 260 mV, 0.8 ns 0.032, end 0.0006 mV, 100 GHz at v(cp7))",
+ "fast, loops x1.3, cross x1.15 alt": "decays (first 215 mV, 0.8 ns 0.011, end 0.0002 mV, 204 GHz at v(bp8))"
+}

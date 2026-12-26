@@ -1,0 +1,4 @@
+"""PIC with the flipped driver chip on top: assembly.py OUTDIR EIC.gds -> OUTDIR/assembly.gds, pillar and landing pad comparison"""
+import sys, klayout.db as db; O, G = sys.argv[1:3]; A = db.Layout(); A.read(O+"/pic.gds"); pc = A.top_cell(); e = db.Layout(); e.read(G); et = e.top_cell(); ec = A.create_cell("eic_flipped"); T = db.Trans(db.Trans.M0)
+for l, d, n, nm in ((134, 0, 200, "EIC TopMetal2"), (126, 0, 201, "EIC TopMetal1"), (9, 35, 202, "copper pillars"), (39, 0, 203, "EIC outline"), (157, 0, 204, "EIC backside etch")): ec.shapes(A.layer(db.LayerInfo(n, 0, nm))).insert(db.Region(et.begin_shapes_rec(e.layer(l, d))).merged().transformed(T))
+t = A.create_cell("lt_assembly"); [t.insert(db.DCellInstArray(c.cell_index(), db.DTrans())) for c in (pc, ec)]; o = db.SaveLayoutOptions(); o.write_context_info = False; A.write(O+"/assembly.gds", o); print("assembly", t.dbbox())

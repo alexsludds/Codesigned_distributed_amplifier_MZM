@@ -1,0 +1,3 @@
+eye, fixed IREF, slow     (IREF nudge 0) TDECQ 2.15 OMA -1.78 sum -3.93 ER 11.0 | S11 -12.9, 53 GHz -8.4 dB, phase 2.24 rad | VCE cascode 0.79..2.74 V | supply current quiescent 134, average 138 mA
+eye, fixed IREF, fast     (IREF nudge 0) TDECQ 2.27 OMA -1.23 sum -3.50 ER 17.9 | S11 -11.3, 53 GHz -4.9 dB, phase 2.70 rad | VCE cascode 0.39..2.99 V | supply current quiescent 130, average 138 mA
+eye, fixed IREF, nominal  (IREF nudge 0) TDECQ 1.85 OMA -1.47 sum -3.32 ER 13.7 | S11 -12.2, 53 GHz -6.4 dB, phase 2.54 rad | VCE cascode 0.57..2.85 V | supply current quiescent 136, average 141 mA

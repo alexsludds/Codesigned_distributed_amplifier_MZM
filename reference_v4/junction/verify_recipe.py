@@ -1,0 +1,3 @@
+"""DEVSIM + femwell check of the drawn recipe at body dose scale js: verify_recipe.py 1.40"""
+from verify import *; from family import *; js = float(sys.argv[1]); I = rec(json.load(open(H+"/family.json"))["recipe"], js); r, R = perf(I, full=True); O = run(I); n = modes(O); s_ = (n[3].real-n[1].real)/1.8
+Ci = lambda o: o["C"]; print("DEVSIM   ", [(o["V"], round(o["C"]), round(o["Rs"], 2)) for o in O]); print("own       C", dict(zip(R["V"], R["C"].round())), "Rs", R["Rs"].round(2)); print("VpiL uncalibrated: femwell+DEVSIM %.2f, own %.2f | loss %.2f, own %.2f" % (LAM*1e-4/2/abs(s_), r["VpiL"]*KN, abs(n[2].imag)*4*np.pi/(LAM*1e-4)*4.343, r["loss"]))

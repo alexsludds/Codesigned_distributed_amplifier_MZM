@@ -1,0 +1,10 @@
+"""Final figures: response with the CTLE bias off / on, equalised-free optical eye, layout pictures come from layout/."""
+import json, numpy as np, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt; from final import *
+D = asbuilt(); ink, mut = "#191919", "#666666"; plt.rcParams.update({"font.size": 10, "font.family": "Helvetica", "text.color": ink, "axes.labelcolor": mut, "xtick.color": mut, "ytick.color": mut, "axes.edgecolor": "#cccccc"})
+fig, (a, b) = plt.subplots(1, 2, figsize=(11, 3.9), gridspec_kw=dict(width_ratios=[1.25, 1]))
+for (n, bo), c in zip((("CTLEs off", .02), ("CTLEs half bias", .5), ("CTLEs on", 1.)), ("#f47230", "#00b894", "#257de0")): f, e, s, _, _ = ac(D, fmax=80e9, n=80, boost=bo); y = 20*np.log10(abs(e/e[0])); a.plot(f/1e9, y, color=c, lw=2, label=n)
+a.axvline(53.1, color=mut, lw=1, ls=(0, (3, 4))); a.text(54, .35, "Nyquist 53 GHz", color=mut, fontsize=9); a.set(xlim=(0, 80), ylim=(-12, 1), xlabel="Frequency (GHz)", ylabel="Driver input to light (dB)"); a.grid(axis="y", color="#e8e8e8"); a.legend(frameon=False, loc="lower left"); a.set_title("Electro-optic response, transistor level, as drawn", loc="left", fontsize=11, color=ink)
+P = np.load(H+"/../results/nominal.npz")["P"]; z = np.fft.irfft(np.fft.rfft(P)*rx.BE, rx.N); import re
+_, o_, w = rx.rxfast(P, (0,)); X = np.array([np.roll(z, (j-rx.NP)*rx.OS) for j in range(rx.NF)]); y = w[:rx.NF]@X/o_; i0 = int(np.argmax(np.fft.irfft(np.fft.rfft(z)*rx.LC, rx.N))); y = np.roll(y, -i0); dfe = np.repeat(np.roll(rx.LV, 1)/2*w[rx.NF], rx.OS); dfe = np.roll(dfe, -rx.OS//2); y = y+dfe; t = np.arange(-rx.OS//2, rx.OS//2+1)/rx.OS
+for k in range(10, len(rx.LV)-10): b.plot(t, y[k*rx.OS-rx.OS//2:k*rx.OS+rx.OS//2+1], color="#257de0", lw=.7, alpha=.35)
+b.set(xlim=(-.45, .45), xlabel="Time (UI, 106.25 GBd)", yticks=[]); b.set_title("Optical PAM4 eye after 15-tap FFE + 1-tap DFE, no noise", loc="left", fontsize=11, color=ink); [q.spines[s].set_visible(False) for q in (a, b) for s in ("top", "right")]; plt.tight_layout(); plt.savefig(H+"/../docs/response_eye.png", dpi=150)

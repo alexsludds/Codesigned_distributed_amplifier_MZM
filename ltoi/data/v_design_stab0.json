@@ -1,0 +1,10 @@
+{
+ "typ cm": "decays (first 211 mV, 0.8 ns 0.000, end 0.0001 mV, 1 GHz at v(cn9))",
+ "fast dm": "decays (first 261 mV, 0.8 ns 0.015, end 0.0001 mV, 131 GHz at v(cp8))",
+ "fast, CTLE x1.4 alt": "decays (first 217 mV, 0.8 ns 0.008, end 0.0001 mV, 204 GHz at v(bp8))",
+ "typ, base loops x1.6 cm": "decays (first 199 mV, 0.8 ns 0.000, end 0.0001 mV, 1 GHz at v(cp9))",
+ "fast, emitter ground L x4 dm": "decays (first 261 mV, 0.8 ns 0.015, end 0.0001 mV, 131 GHz at v(cp8))",
+ "fast, cross C x1.4 alt": "decays (first 215 mV, 0.8 ns 0.009, end 0.0001 mV, 204 GHz at v(bp9))",
+ "fast, base loops x1.3 cm": "decays (first 236 mV, 0.8 ns 0.001, end 0.0001 mV, 213 GHz at v(bp11))",
+ "fast, loops x1.3, cross x1.15 dm": "NOT DECAYED (first 261 mV, 0.8 ns 0.266, end 0.0138 mV, 100 GHz at v(cp7))"
+}

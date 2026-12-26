@@ -1,0 +1,5 @@
+"""version 2 (reference_v2) with the corrected electrode model (EIC metal over the open electrode); run with ENVT=old"""
+from tapscan0 import *; import final; R = H+"/../reference_v2/"
+d0 = json.load(open(R+"design.json")); E = json.load(open(R+"eic.json")); P = json.load(open(R+"pic.json")); D = dict(d0); d = E["drawn"]; m = np.array(D["nx1"])/6; NS = D["NS"]
+D["REl"] = [q["RE"]*a if q["RE"] else 1e6 for q, a in zip(d, m)]; D["Rz"] = float(np.mean([q["RZ"]*a for q, a in zip(d[:NS], m)])); D["Cz"] = [q["CZ"]/a for q, a in zip(d, m)]; D["RT"] = [q["RT"]/(1 if k < NS else 2) for k, q in enumerate(d)]; D["Rti"] = E["Rti"]; D["Cc"] = d[NS]["CC"]; D["Rbs"] = float(np.mean([q["RBS"]*a for q, a in zip(d[:NS], m)])); D["cst"] = M.CST
+S = segs({**D, "F2": 1.}); D["F2"] = P["active_mm"]*1e3/sum(q[0]*q[2] for q in S); D["uc"] = P["uc"]; D.update(json.load(open(R+"tx.json"))); r = o3(tran(D)["P"]); print("version 2, ENVT", M.ENVT, "TDECQ %.2f OMA %.2f ER %.2f OMA-TDECQ %.2f" % (r["tdecq"], r["oma_dB"], r["er"], r["oma_dB"]-r["tdecq"]))

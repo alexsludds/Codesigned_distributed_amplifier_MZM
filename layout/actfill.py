@@ -1,0 +1,6 @@
+"""After the PDK fill macros: enlarges the Activ filler squares (3.4 -> 3.9 um) that are clear of devices, contacts and wells, because the backside-etch windows must stay free of Activ and the rest of the chip has to carry the global Activ density. usage: actfill.py file.gds"""
+import klayout.db as db, sys, os
+f = os.path.dirname(os.path.abspath(__file__))+"/out/"+sys.argv[1]; ly = db.Layout(); ly.read(f); t = ly.top_cell(); g = lambda l, d=0: db.Region(t.begin_shapes_rec(ly.layer(l, d))); um = lambda v: int(round(v*1000))
+F = g(1, 22).merged(); keep = g(1).sized(um(.45))+g(5).sized(um(1.15))+g(6).sized(um(1.15))+g(26).sized(um(1.05))+g(31).sized(um(1.05))+g(32).sized(um(1.05))+g(1, 23)+g(128).sized(um(1.05))+g(46, 21).sized(um(1.6)); sq = db.Region([p for p in F.each() if p.is_box() and p.bbox().width() == um(3.4) == p.bbox().height()])
+G = sq.sized(um(.25)).outside(keep.merged()); bad = G.space_check(um(.45)).polygons(1); G = G.outside(bad) if not bad.is_empty() else G; t.shapes(ly.layer(1, 22)).insert(G); A = db.Region(t.bbox()).area(); o = db.SaveLayoutOptions(); o.write_context_info = False; ly.write(f, o)
+print("Activ filler squares enlarged: %d of %d, Activ density %.1f -> %.1f %%" % (G.count(), sq.count(), 100*(F+g(1)).merged().area()/A, 100*(g(1, 22)+g(1)).merged().area()/A))

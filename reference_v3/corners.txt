@@ -1,0 +1,17 @@
+typ       TDECQ 2.04 OMA -2.62 ER 9.10 OMA-TDECQ -4.67 | S11 -13.4, 53 GHz -4.0 dB, 70 GHz -10.8, ripple 5-53 4.2 | VCE2 2.76 Vc 2.11..4.38 Vj 0.33..2.73 V, 475 mW
+cold      TDECQ 1.96 OMA -2.48 ER 9.81 OMA-TDECQ -4.44 | S11 -13.6, 53 GHz -3.4 dB, 70 GHz -9.6, ripple 5-53 3.7 | VCE2 2.87 Vc 2.06..4.44 Vj 0.28..2.80 V, 476 mW
+hot       TDECQ 2.14 OMA -2.73 ER 8.65 OMA-TDECQ -4.87 | S11 -13.3, 53 GHz -4.5 dB, 70 GHz -11.6, ripple 5-53 4.7 | VCE2 2.70 Vc 2.16..4.35 Vj 0.38..2.68 V, 475 mW
+hbt_bcs   TDECQ 1.88 OMA -2.43 ER 10.11 OMA-TDECQ -4.30 | S11 -13.8, 53 GHz -3.0 dB, 70 GHz -8.5, ripple 5-53 3.4 | VCE2 2.85 Vc 2.07..4.48 Vj 0.26..2.85 V, 486 mW
+hbt_wcs   TDECQ 2.30 OMA -2.85 ER 8.19 OMA-TDECQ -5.15 | S11 -13.1, 53 GHz -5.3 dB, 70 GHz -13.5, ripple 5-53 5.3 | VCE2 2.68 Vc 2.18..4.29 Vj 0.42..2.62 V, 464 mW
+R_hi      TDECQ 2.04 OMA -2.71 ER 8.65 OMA-TDECQ -4.75 | S11 -13.8, 53 GHz -4.1 dB, 70 GHz -10.9, ripple 5-53 4.2 | VCE2 2.73 Vc 2.14..4.35 Vj 0.37..2.70 V, 480 mW
+R_lo      TDECQ 2.05 OMA -2.54 ER 9.63 OMA-TDECQ -4.59 | S11 -13.0, 53 GHz -3.8 dB, 70 GHz -10.7, ripple 5-53 4.3 | VCE2 2.79 Vc 2.09..4.41 Vj 0.29..2.76 V, 470 mW
+C_hi      TDECQ 2.04 OMA -2.60 ER 9.27 OMA-TDECQ -4.64 | S11 -13.3, 53 GHz -3.7 dB, 70 GHz -10.7, ripple 5-53 4.0 | VCE2 2.79 Vc 2.10..4.40 Vj 0.31..2.75 V, 475 mW
+C_lo      TDECQ 2.05 OMA -2.65 ER 8.93 OMA-TDECQ -4.70 | S11 -13.5, 53 GHz -4.3 dB, 70 GHz -11.0, ripple 5-53 4.5 | VCE2 2.74 Vc 2.12..4.36 Vj 0.35..2.71 V, 475 mW
+V_hi      TDECQ 1.98 OMA -2.79 ER 8.50 OMA-TDECQ -4.76 | S11 -13.3, 53 GHz -3.8 dB, 70 GHz -10.6, ripple 5-53 4.1 | VCE2 2.84 Vc 2.29..4.58 Vj 0.50..2.95 V, 508 mW
+V_lo      TDECQ 2.14 OMA -2.45 ER 9.84 OMA-TDECQ -4.59 | S11 -13.5, 53 GHz -4.2 dB, 70 GHz -11.1, ripple 5-53 4.4 | VCE2 2.68 Vc 1.94..4.18 Vj 0.17..2.51 V, 442 mW
+slow      TDECQ 2.44 OMA -3.01 ER 7.65 OMA-TDECQ -5.45 | S11 -13.1, 53 GHz -5.8 dB, 70 GHz -14.5, ripple 5-53 5.6 | VCE2 2.73 Vc 2.23..4.25 Vj 0.49..2.55 V, 461 mW
+fast      TDECQ 1.97 OMA -2.29 ER 10.92 OMA-TDECQ -4.26 | S11 -13.5, 53 GHz -2.7 dB, 70 GHz -7.6, ripple 5-53 3.3 | VCE2 2.91 Vc 2.03..4.61 Vj 0.23..2.97 V, 485 mW
+Cj_hi     TDECQ 2.17 OMA -2.69 ER 8.72 OMA-TDECQ -4.86 | S11 -14.1, 53 GHz -4.6 dB, 70 GHz -11.3, ripple 5-53 4.7 | VCE2 2.74 Vc 2.13..4.36 Vj 0.39..2.66 V, 475 mW
+Cj_lo     TDECQ 2.05 OMA -2.56 ER 9.52 OMA-TDECQ -4.61 | S11 -12.8, 53 GHz -3.9 dB, 70 GHz -11.3, ripple 5-53 4.1 | VCE2 2.76 Vc 2.11..4.38 Vj 0.28..2.81 V, 475 mW
+L_hi      TDECQ 2.12 OMA -2.56 ER 9.54 OMA-TDECQ -4.67 | S11 -13.6, 53 GHz -3.5 dB, 70 GHz -10.9, ripple 5-53 4.2 | VCE2 2.79 Vc 2.09..4.41 Vj 0.32..2.75 V, 475 mW
+pillar    TDECQ 2.13 OMA -2.66 ER 8.88 OMA-TDECQ -4.79 | S11 -13.2, 53 GHz -3.8 dB, 70 GHz -11.6, ripple 5-53 4.0 | VCE2 2.81 Vc 2.07..4.43 Vj 0.33..2.74 V, 475 mW
