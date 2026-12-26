@@ -15,7 +15,7 @@ This project (including EIC + PIC layout + verification) is mostly vibe coded. I
 
 The repository holds two finished designs:
 
-| Design | relOMA - TDECQ, full SSPRQ | PIC | Driver chip |
+| Design | relOMA - TDECQ| PIC | Driver chip |
 |---|---|---|---|
 | **Silicon** (this page) | **-4.89 dB** | `layout/out/pic.gds`, 7.26 mm | `layout/out/eic_fill.gds` |
 | **Lithium tantalate** ([ltoi/README.md](ltoi/README.md)) | **-2.74 dB** | `ltoi/out/pic.gds`, 18.4 mm | `ltoi/driver/layout/out/eic_fill.gds` |
@@ -24,7 +24,7 @@ Full specifications side by side: [docs/design_comparison.md](docs/design_compar
 
 [![Driver chip bonded to the photonic chip, light-input end](docs/renders/hero_bonded.jpg)](render/hero_bonded.png)
 
-**Silicon: relOMA - TDECQ -4.89 dB** (TDECQ 1.97 dB, relOMA -2.92 dB, ER 10.2 dB) over the full SSPRQ pattern at about 485 mW, simulated at transistor level with a 70 GHz SerDes and **an assumed 6 dB/cm of waveguide loss in the modulator**. Both chips are drawn and checked as GDS; nothing has been fabricated. See [what is not verified](#assumptions-and-what-is-not-verified).
+**Silicon: relOMA - TDECQ -4.89 dB** (TDECQ 1.97 dB, relOMA -2.92 dB, ER 10.2 dB) over the full SSPRQ pattern at about 485 mW, simulated at transistor level with a 70 GHz SerDes and **an assumed 6 dB/cm of waveguide loss in the modulator**. Both chips are drawn and checked as GDS.
 
 | | |
 |---|---|
@@ -32,20 +32,6 @@ Full specifications side by side: [docs/design_comparison.md](docs/design_compar
 | **Undercut.** The PIC sawn through one 40 um deep cavity: T-stub electrode and waveguides over etched silicon, driver chip behind | **Transistors of one head cell**, seen from the back with the silicon taken off. Glowing: emitters (long: cascode, short: input). Teal: active silicon. Pink: polysilicon resistors |
 | [![Pillars](docs/renders/bond.jpg)](render/bond.png) | [![Far end](docs/renders/end_bonded.jpg)](render/end_bonded.png) |
 | **Copper pillars** in the 15 um gap, input end | **Far end.** The driver chip stops, the modulator runs on over its undercut cavities |
-
-Built from the GDS shapes with the real layer heights (`render/scene.py`). The light is drawn wider than the guides, and the wide shots leave out the lower-metal ground planes of the driver. Click a picture for full size.
-
-## Files
-
-| File | What it is |
-|---|---|
-| `layout/out/eic_fill.gds` | **EIC**, with fill (5.58 x 0.59 mm). `eic.gds` is the same without fill, `eic.cdl` the LVS netlist |
-| `layout/out/pic.gds` | **PIC** (7.26 x 1.21 mm) |
-| `layout/out/assembly.gds` | PIC with the flipped EIC pillars and top metal on top |
-| `docs/` | annotated layouts, junction, response, eye diagrams, [comparison with lithium tantalate](docs/design_comparison.md), [component losses](docs/component_losses.md) |
-| `render/` | full-size 3-D renders and their script. Besides the ones above: `cell.png` (whole head cell), `hero.png` and `end.png` (chips lifted apart) |
-| `sim/`, `junction/`, `em/` | driver and link simulation, junction design, electrode field solutions. Outputs in `results/` and `data/` |
-| `ltoi/` | the lithium tantalate design, complete with its driver chip |
 
 ## Layout
 Drawn from the GDS files by `layout/annotate.py`. Red boxes mark the zoomed areas. The tantalate chip has [its own figure](ltoi/README.md#layout).
