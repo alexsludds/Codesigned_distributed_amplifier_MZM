@@ -8,7 +8,12 @@ relOMA - TDECQ **-2.74 dB** on the full SSPRQ pattern. The PIC takes the 95 copp
 | `driver/layout/out/eic_fill.gds` | **EIC**, with fill, 6.67 x 0.59 mm. `eic.gds` is the same without fill, `eic.cdl` the LVS netlist |
 | `out/assembly.gds` | PIC with the flipped driver chip on top |
 | `design.json` | design values (electrode, terminations, Tx taps, level table) |
-| `docs/` | layout pictures, eyes, response |
+| `docs/` | annotated layout, eyes, response |
+
+## Layout
+Drawn from the GDS file by `layout/annotate.py lt`. Red boxes mark the zoomed areas.
+
+![Annotated layout of the tantalate chip with four zoomed areas](docs/layout.png)
 
 ## How it fits the bump map
 The rail bumps CP and CN sit at y = -/+68 um. Each arm runs in a 5.5 um gap on the **same** side of its own rail, so opposite rail voltages push the two arms in opposite directions. Both rails sit at 3.3 V dc; that field is the same in both arms and cancels. The VA bump, the anode supply in a silicon PIC, lands on the centre ground: tie VA to 0 V. Grounds are tied together by 37 Metal2 bridges over the rails.
@@ -41,4 +46,4 @@ All rows except the first, and the figures below, use a 183-symbol pattern. relO
 - Electrode from 2-D field solutions, no 3-D simulation. V pi L used: 2.14 V cm push-pull (own calculation; the kit says 2.2 for its electrode).
 
 ## Rebuild
-`layout.py EIC.json design.json out`, `check.py EIC.json out EIC.gds`, `assembly.py out EIC.gds`, `verify.py design.json nominal|sens|corners|stab SHARD OF`. The bump map is read from the EIC.json argument (here `driver/layout/out/eic.json`), so it can follow a later driver chip; the electrode must then be re-tuned (`sm.py opt`, `tune.py`). `driver/` holds the driver chip, its layout generator (`driver/layout/eic.py`) and its transistor-level link model. `runv.sh design.json` runs all checks; `eye.py` and `fig.py out docs` draw the pictures.
+`layout.py EIC.json design.json out`, `check.py EIC.json out EIC.gds`, `assembly.py out EIC.gds`, `verify.py design.json nominal|sens|corners|stab SHARD OF`. The bump map is read from the EIC.json argument (here `driver/layout/out/eic.json`), so it can follow a later driver chip; the electrode must then be re-tuned (`sm.py opt`, `tune.py`). `driver/` holds the driver chip, its layout generator (`driver/layout/eic.py`) and its transistor-level link model. `runv.sh design.json` runs all checks; `eye.py` and `../layout/annotate.py lt` draw the pictures.

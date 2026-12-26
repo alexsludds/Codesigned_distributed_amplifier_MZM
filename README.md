@@ -6,10 +6,10 @@ The novel parts of this co-optimization in my mind are:
 3. The general co-optimization of these two chips for each other.
 
 
-#Disclaimer
+# Disclaimer
 This project (including EIC + PIC layout + verification) is mostly vibe coded. I wanted to see how well Opus 5.6 could take an architectural idea I had for this distributed CTLE along a traveling wave MZM and implement it.
 
-#Summary
+# Summary
 
 106.25 GBd PAM4, O-band. EIC in IHP SG13G2, PIC in a generic 220 nm SOI process with a lateral junction and substrate undercut, joined by 95 copper micro-pillars (20 um, 15 um gap).
 
@@ -42,10 +42,19 @@ Built from the GDS shapes with the real layer heights (`render/scene.py`). The l
 | `layout/out/eic_fill.gds` | **EIC**, with fill (5.58 x 0.59 mm). `eic.gds` is the same without fill, `eic.cdl` the LVS netlist |
 | `layout/out/pic.gds` | **PIC** (7.26 x 1.21 mm) |
 | `layout/out/assembly.gds` | PIC with the flipped EIC pillars and top metal on top |
-| `docs/` | layout pictures, junction, response, eye diagrams, [comparison with lithium tantalate](docs/design_comparison.md), [component losses](docs/component_losses.md) |
+| `docs/` | annotated layouts, junction, response, eye diagrams, [comparison with lithium tantalate](docs/design_comparison.md), [component losses](docs/component_losses.md) |
 | `render/` | full-size 3-D renders and their script. Besides the ones above: `cell.png` (whole head cell), `hero.png` and `end.png` (chips lifted apart) |
 | `sim/`, `junction/`, `em/` | driver and link simulation, junction design, electrode field solutions. Outputs in `results/` and `data/` |
 | `ltoi/` | the lithium tantalate design, complete with its driver chip |
+
+## Layout
+Drawn from the GDS files by `layout/annotate.py`. Red boxes mark the zoomed areas. The tantalate chip has [its own figure](ltoi/README.md#layout).
+
+### Photonic chip
+![Annotated layout of the photonic chip with five zoomed areas](docs/layout_pic.png)
+
+### Driver chip
+![Annotated layout of the driver chip with four zoomed areas](docs/layout_eic.png)
 
 ## Architecture
 1. **Head**: 8 class-AB cascode cells (3 to 8 input fingers, 119 mA quiescent), emitters through resistors to ground, base bias (0.93 V) from a 2-finger replica mirror. Crossed capacitors: Metal3 plate under the Metal4 base strap, then a 0.6 um Metal5 wire to the pillar pad of the other rail (1.20 fF per 8-finger cell).
@@ -168,6 +177,7 @@ Bring the collector supply up before VCAS. The low-frequency corner is set by th
 
 ## Rebuild
 - **Layout** (from `layout/design.json`): `layout/eic.py`, `pic.py`, `fill.sh eic.gds eic_fill.gds`.
+- **Annotated layouts**: `layout/annotate.py [pic] [eic] [lt]`.
 - **Layout checks**: `verify.sh eic_fill.gds lvs`, `drc_win.py`, `drc_full.sh`, `drc_ant.sh`, `drc_dens.sh`, `lbecheck.py`, `picdrc.py`.
 - **Electrical checks** (run in `sim/`): `runall.sh` for nominal, corners, patterns, bias mirror, taps, eyes and stability; then `stabedge.py`, `termq.py`, `vjcorner.py`. `eyes.py plot` and `figs.py` draw the pictures.
 - **Full SSPRQ**: `sim/ssprq.py`, about 25 minutes for both designs.
