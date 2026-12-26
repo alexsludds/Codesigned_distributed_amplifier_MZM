@@ -4,15 +4,16 @@ VIEW  hero      light-input end                 end    driver chip ends, modulat
       bond      close-up of the pillars         undercut  chip sawn through an undercut cavity
       cell      one head cell, all layers       hbt    its transistors
 CAM='(position), (aim), lens' overrides the camera; FOC='(point), f-number' the focus. 1 unit = 100 um. Not to scale: the width of the light, the lift when BOND is not set."""
-import sys, os, math, random, bpy, numpy as np, klayout.db as db; from mathutils import Vector
+import sys, os, json, math, random, bpy, numpy as np, klayout.db as db; from mathutils import Vector
 PIC, EIC, OUT, VIEW = sys.argv[1:5]; SPP = int(sys.argv[5]) if len(sys.argv) > 5 else 64; WX = int(sys.argv[6]) if len(sys.argv) > 6 else 1280; U = .01
 CLOSE = VIEW in ('undercut', 'cell', 'hbt'); BOND = CLOSE or VIEW == 'bond' or bool(os.environ.get('BOND')); GAP = 15. if BOND else 230.
-FAR = VIEW in ('end', 'undercut'); CUT = 6820.                                 # end views: light rig turned round; undercut: chip sawn at x = CUT
-WIN = dict(undercut=(5300, -700, CUT, 700), cell=(1020, -260, 1320, 260), hbt=(1100, -110, 1240, 110)).get(VIEW)          # only this part of the chips is built, um
-CAMS = dict(hero=((-13.6, -11.2, 10.4), (9.0, .6, -1.2), 37) if BOND else ((-13.2, -10.8, 9.8), (9.8, 1.5, -.6), 40), end=((86.5, -11., 11.), (64.5, 1., -.2), 40), bond=((-5.2, -4.6, 2.6), (.3, .3, -.1), 42),
-            undercut=((71.3, -1.75, 1.25), (67.5, .08, -.13), 42), cell=((11.12, -.92, 1.02), (11.685, -.015, .3), 58), hbt=((11.52, -.42, .72), (11.672, -.13, .345), 50))
+FAR = VIEW in ('end', 'undercut'); J_ = json.load(open(os.path.join(os.path.dirname(os.path.abspath(EIC)), 'eic.json'))); XR, X6 = J_['box'][2], [x for n, x, y in J_['pillars'] if n == 'CP6'][0]          # right edge of the driver chip, head cell 6 (the one shown close up)
+CUT = float(os.environ.get('CUT', XR+228)); dE, dC = (XR-6455)*U, (X6-1167)*U          # undercut: chip sawn at x = CUT (must lie inside an opening of layer 48); shifts of the end view and of the cell views
+WIN = dict(undercut=(CUT-1300, -700, CUT, 700), cell=(X6-147, -260, X6+153, 260), hbt=(X6-67, -110, X6+73, 110)).get(VIEW)          # only this part of the chips is built, um
+CAMS = dict(hero=((-13.6, -11.2, 10.4), (9.0, .6, -1.2), 37) if BOND else ((-13.2, -10.8, 9.8), (9.8, 1.5, -.6), 40), end=((86.5+dE, -11., 11.), (64.5+dE, 1., -.2), 40), bond=((-5.2, -4.6, 2.6), (.3, .3, -.1), 42),
+            undercut=((CUT*U+3.1, -1.75, 1.25), (CUT*U-.7, .08, -.13), 42), cell=((11.12+dC, -.92, 1.02), (11.685+dC, -.015, .3), 58), hbt=((11.52+dC, -.42, .72), (11.672+dC, -.13, .345), 50))
 HP, HA, HL = eval(os.environ['CAM']) if 'CAM' in os.environ else CAMS[VIEW]
-FP, FN = eval(os.environ['FOC']) if 'FOC' in os.environ else dict(hero=((4., -1., 1.), 2.2), end=((68., -1., .5), 2.4), bond=((-1.1, -1.2, .16), 1.4), undercut=((68.2, -.2, 0.), 2.), cell=((11.67, -.13, .35), 4.), hbt=((11.67, -.14, .35), 11.))[VIEW]
+FP, FN = eval(os.environ['FOC']) if 'FOC' in os.environ else dict(hero=((4., -1., 1.), 2.2), end=((68.+dE, -1., .5), 2.4), bond=((-1.1, -1.2, .16), 1.4), undercut=((CUT*U, -.2, 0.), 2.), cell=((11.67+dC, -.13, .35), 4.), hbt=((11.67+dC, -.14, .35), 11.))[VIEW]
 bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene
 def mat(n, col, metal=0., rough=.4, emit=0., coat=0.):
     m = bpy.data.materials.new(n); m.use_nodes = True; i = m.node_tree.nodes["Principled BSDF"].inputs; i["Base Color"].default_value = (*col, 1); i["Metallic"].default_value = metal; i["Roughness"].default_value = rough; i["Coat Weight"].default_value = coat
@@ -99,10 +100,10 @@ bpy.ops.mesh.primitive_plane_add(size=600, location=(40, 0, ZB*U-.02)); bpy.cont
 # --- light rig, camera
 W = bpy.data.worlds.new("w"); S.world = W; W.use_nodes = True; W.node_tree.nodes["Background"].inputs[0].default_value = (.012, .02, .045, 1); W.node_tree.nodes["Background"].inputs[1].default_value = 1.6
 def area(loc, at, sx, sy, e, col):
-    if FAR: loc, at = [(63.-q[0], q[1], q[2]) for q in (loc, at)]          # same light rig, turned to the other end
+    if FAR: loc, at = [(63.+(dE if VIEW == 'end' else 0)-q[0], q[1], q[2]) for q in (loc, at)]          # same light rig, turned to the other end
     l = bpy.data.lights.new("a", "AREA"); l.shape = "RECTANGLE"; l.size, l.size_y, l.energy, l.color = sx, sy, e, col; o = bpy.data.objects.new("a", l); o.location = loc; o.rotation_euler = (Vector(at)-Vector(loc)).to_track_quat("-Z", "Y").to_euler(); S.collection.objects.link(o)
 area((10, 28, 22), (15, 0, 0), 70, 16, 5000 if FAR else 14000, (.55, .72, 1.)); area((-22, -14, 16), (8, 0, 0), 18, 18, 6500, (1., .82, .62)); area((70, -10, 30), (45, 0, 0), 60, 20, 10000, (.75, .62, 1.))
-if VIEW == 'undercut': area((-8.5, -2.5, 2.), (-4.6, 0, -.3), 3., 2., 90, (1., .86, .7)); area((-9.5, .6, -.1), (-4.6, 0, -.25), 1.5, .8, 45, (.6, .95, 1.))          # onto the sawn face
+if VIEW == 'undercut': xc = 63-CUT*U; area((xc-3.3, -2.5, 2.), (xc+.6, 0, -.3), 3., 2., 90, (1., .86, .7)); area((xc-4.3, .6, -.1), (xc+.6, 0, -.25), 1.5, .8, 45, (.6, .95, 1.))          # onto the sawn face
 C = bpy.data.cameras.new("c"); o = bpy.data.objects.new("c", C); S.collection.objects.link(o); S.camera = o
 o.location = HP; o.rotation_euler = (Vector(HA)-Vector(HP)).to_track_quat("-Z", "Y").to_euler(); C.lens = HL; C.clip_start = .01; C.clip_end = 1000; C.dof.use_dof = True; C.dof.focus_distance = (Vector(FP)-Vector(HP)).length; C.dof.aperture_fstop = FN
 S.render.engine = "CYCLES"; pr = bpy.context.preferences.addons["cycles"].preferences; pr.compute_device_type = "METAL"; pr.get_devices()

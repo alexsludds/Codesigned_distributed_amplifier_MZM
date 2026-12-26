@@ -6,7 +6,7 @@ OMA is relative to the modulator's full-on output. OMA - TDECQ = 6 Qt sigma, so 
 import numpy as np
 from scipy.special import erfc
 from scipy.optimize import minimize
-QT = 3.414; SER = 4.8e-4
+QT = 3.414; SER = 4.8e-4; K3, K0_ = 63, 69          # middle symbol of the run of seven 3s, third symbol of the run of six 0s
 def pattern(base): return np.concatenate([base[:60], [1.]*7, [-1.]*6, base[60:]])       # known runs: 3s at 60..66, 0s at 67..72
 def rx(fr, baud):
     from tb_mzm import bessel4
@@ -22,7 +22,7 @@ class Side:
         s.nf, s.npre, s.mode, s.R = nf, npre, mode, RN[:nf, :nf]; tap = lambda x, k: np.array([np.roll(x, i-npre)[k] for i in range(nf)]).T
         s.ix = np.tile(np.round((lv[k0]+1)*1.5).astype(int), 3); s.fb = np.tile(np.roll(lv, 1)[k0]/2, 3); s.lk = np.tile(lv[k0]/2, 3)
         X = [np.concatenate([tap(smp(d+c+e), k0) for e in (-.02, 0, .02)]) for c in (-.05, .05)]; s.pav = np.mean([[x[s.ix == j, npre].mean() for j in range(4)] for x in X]); s.X = [x-s.pav for x in X]
-        e = np.linspace(-1, 1, 33); r = [np.mean([tap(smp(d+c+q), np.array([k]))[0] for q in e], 0) for k, c in ((63, 0), (69, .5))]; s.g = r[0]-r[1]; s.x3, s.x0 = r[0][npre], r[1][npre]; s.unit = s.x3-s.x0; s.raw = 1.; s.g = s.g/s.unit; s.X = [x/s.unit for x in s.X]       # solve in units of the OMA before the equalizer
+        e = np.linspace(-1, 1, 33); r = [np.mean([tap(smp(d+c+q), np.array([k]))[0] for q in e], 0) for k, c in ((K3, 0), (K0_, .5))]; s.g = r[0]-r[1]; s.x3, s.x0 = r[0][npre], r[1][npre]; s.unit = s.x3-s.x0; s.raw = 1.; s.g = s.g/s.unit; s.X = [x/s.unit for x in s.X]       # solve in units of the OMA before the equalizer
         a = [np.mean([x[s.ix == j].mean(0) for x in s.X], 0) for j in (3, 0)]; f = [np.mean(s.fb[s.ix == j]) for j in (3, 0)]; s.a, s.af = a[0]-a[1], f[0]-f[1]
     def ser(s, z):
         w, B, th, ls = z[:s.nf], z[s.nf], z[s.nf+1:s.nf+4], z[-1]; ce = np.sqrt(w@s.R@w); sg = np.exp(ls)*ce; out = []; G = []

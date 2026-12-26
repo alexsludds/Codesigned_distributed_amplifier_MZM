@@ -1,0 +1,5 @@
+head quiescent 119 mA, VBH 0.933, CXF 1.20 fF, Rbs 3.5
+typ                  TDECQ 1.83 OMA -2.95 sum -4.78 ER 10.2 | S11 -12.7, 53 GHz -5.7 dB, phase 2.06 rad | VCE cascode 0.52..2.91 V | supply current quiescent 135, average 142 mA
+emitter ground L x3  TDECQ 1.83 OMA -2.95 sum -4.78 ER 10.2 | S11 -12.7, 53 GHz -5.7 dB, phase 2.06 rad | VCE cascode 0.52..2.91 V | supply current quiescent 136, average 142 mA
+wire 40 pH, 8 fF     TDECQ 1.84 OMA -2.96 sum -4.80 ER 10.1 | S11 -12.7, 53 GHz -5.7 dB, phase 2.06 rad | VCE cascode 0.52..2.89 V | supply current quiescent 136, average 142 mA
+stations off         TDECQ 2.01 OMA -2.97 sum -4.98 ER 10.0 | S11 -12.7, 53 GHz -6.7 dB, phase 2.01 rad | VCE cascode 0.44..2.89 V | supply current quiescent 120, average 126 mA

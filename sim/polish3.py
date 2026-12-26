@@ -10,8 +10,10 @@ G_ = [(f"w{i}", 0., .08, np.log(8/D0["wk"][i]), np.log(56/D0["wk"][i])) for i in
 IDX = [(0, 0), (1, 0), (2, 0), (3, 0), (0, 1), (1, 1), (2, 1), (3, 1)]; T0 = np.array(D0["lut"]) if D0.get("lut") else np.zeros((4, 4)); AB = bool(D0.get("VBH")); IMAX = float(os.environ.get("IMAX", 142)); VCEM = float(os.environ.get("VCEM", 2.95))
 if AB or os.environ.get("LUT"): L += [(f"t{i}", T0[a], .008, -.06, .06) for i, a in enumerate(IDX)]
 if AB: L += [("vbh", D0["VBH"], .006, .84, 1.2)]
-if os.environ.get("JS"): L += [("js", np.log(D0["js"]), .05, np.log(.75), np.log(1.45)), ("va", D0["Va"], .04, 1.4, 2.0)]          # junction body dose and anode bias
-V = V+L+G_; K = [v[0] for v in V]; X0, SG, LO, HI = np.array([v[1:] for v in V], float).T
+if os.environ.get("JS") == "va": L += [("va", D0["Va"], .05, 1.2, 2.3)]          # anode bias only, dose fixed
+elif os.environ.get("JS"): L += [("js", np.log(D0["js"]), .05, np.log(.75), np.log(1.45)), ("va", D0["Va"], .04, 1.4, 2.0)]          # junction body dose and anode bias
+V = V+L+G_; FIXE = bool(os.environ.get("FIXEIC")); V = [v if not FIXE or v[0] in ("off", "rh", "rt", "lt", "xj", "vbh", "va", "lt_") or v[0][0] in "wt" or (v[0][0] == "c" and v[0][1:].isdigit()) else (v[0], v[1], 0., v[1], v[1]) for v in V]; K = [v[0] for v in V];          # FIXEIC: the driver chip stays as it is, only PIC and transmitter settings move
+X0, SG, LO, HI = np.array([v[1:] for v in V], float).T
 KW = json.loads(os.environ.get("KW", "{}")); STAB = float(os.environ.get("STAB", 0))          # KW: deck parameters of every run (crossing wires); STAB: weight of the stability term
 from stab import FAST; from scipy.ndimage import gaussian_filter1d
 LPX = float(os.environ.get("LPX", 1.6)); u_ = (LPX-1)/.6; LP = dict(FAST, Rcb=.6+.5*u_, Lcb=2.8e-12*LPX, Lcbk=5e-12*LPX, Rcbk=1+u_, Lgnd=1.2e-12*(1+1.08*u_), LBT=8e-12*(1+.25*u_)); DVB = float(os.environ.get("DVB", 0))          # DVB: shift of the replica bias from the typical to this corner; all base loops x LPX; CXT: cross capacitor tolerance in that corner
@@ -28,13 +30,14 @@ def mk(x):
         for i, (a, b) in enumerate(IDX): T[a, b] = q[f"t{i}"]; T[3-a, 3-b] = -q[f"t{i}"]
         D["lut"] = T.tolist()
     if AB: D["VBH"] = q["vbh"]
-    if "js" in q: D["js"] = float(np.exp(q["js"])); D["Va"] = q["va"]
+    if "js" in q: D["js"] = float(np.exp(q["js"]))
+    if "va" in q: D["Va"] = q["va"]
     D["xj"] = D0["xj"]+q["xj"]+sum(D["pitch"][:NS-1])-sum(D0["pitch"][:NS-1]); return D
 def ev(x):
     D = mk(x)
-    try: r = tran(D, dt=.4e-12, probes=["i(vtt)"]+[f"v(c{s}{i})-v(m{s}{i})" for i in range(NS) for s in "pn"], **KW); P = r["P"]; m = score(P); w = r["t"] > 300e-12; m["I"] = 1e3*abs(np.trapezoid(r["x"][w, 0], r["t"][w])/np.ptp(r["t"][w])); m["vce"] = r["x"][w, 1:].max(); m["vcmin"] = r["x"][w, 1:].min(); _, e, s, _, _ = ac(D, fmax=60e9, n=40, **KW); m["ring_mV"] = 1e3*ring(D) if STAB else 0.
+    try: r = tran(D, dt=.4e-12, probes=["i(vtt)"]+[f"v(c{s}{i})-v(m{s}{i})" for i in range(NS) for s in "pn"], **KW); P = r["P"]; m = score(P); m["jmin"] = r["vj"][0]-D["Va"]; w = r["t"] > 300e-12; m["I"] = 1e3*abs(np.trapezoid(r["x"][w, 0], r["t"][w])/np.ptp(r["t"][w])); m["vce"] = r["x"][w, 1:].max(); m["vcmin"] = r["x"][w, 1:].min(); _, e, s, _, _ = ac(D, fmax=60e9, n=40, **KW); m["ring_mV"] = 1e3*ring(D) if STAB else 0.
     except Exception as ex: return 99., dict(err=str(ex)[-120:])
-    s11 = 20*np.log10(abs(s[:36]).max()); c = WTD*m["TD"]-m["OMA"]+3*max(0, 3.8-m["ER"])+max(0, s11+11.5)+.05*max(0, m["I"]-IMAX)+10*max(0, m["vce"]-VCEM)+10*max(0, .3-m["vcmin"])+STAB*max(0, np.log10(max(m["ring_mV"], 1e-6)/float(os.environ.get("RMAX", .06)))); return float(c), {**{k: round(float(v), 2) for k, v in m.items()}, "S11": round(float(s11), 1)}
+    s11 = 20*np.log10(abs(s[:36]).max()); c = WTD*m["TD"]-m["OMA"]+3*max(0, 3.8-m["ER"])+max(0, s11+11.5)+.05*max(0, m["I"]-IMAX)+10*max(0, m["vce"]-VCEM)+10*max(0, .3-m["vcmin"])+20*max(0, float(os.environ.get("JMIN", -9))-m["jmin"])+STAB*max(0, np.log10(max(m["ring_mV"], 1e-6)/float(os.environ.get("RMAX", .06)))); return float(c), {**{k: round(float(v), 2) for k, v in m.items()}, "S11": round(float(s11), 1)}
 if __name__ == "__main__":
     g = np.random.default_rng(int(os.environ.get("SEED", 5))); n = len(K); lam = int(os.environ.get("LAM", 16)); st = float(os.environ.get("SG0", 1.)); x = X0.copy(); c, m = ev(x); print("start", round(c, 3), m, n, "variables", flush=True); P = [(c, x)]; b0 = c
     with ThreadPoolExecutor(int(os.environ.get("NP", 6))) as ex:

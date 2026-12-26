@@ -1,4 +1,4 @@
-"""CMA-ES of the tantalate electrode and Tx settings against the frozen version 4 driver at transistor level. opt.py NAME GENERATIONS [START.json] ; env NP workers, FTX SerDes bandwidth"""
+"""CMA-ES of the tantalate electrode and Tx settings against a frozen driver at transistor level (version 5 by default, see DRV in lt.py). opt.py NAME GENERATIONS [START.json] ; env NP workers, FTX SerDes bandwidth"""
 import sys, os, json, time, numpy as np, multiprocessing as mp; H = os.path.dirname(os.path.abspath(__file__))
 #        name  lo  hi  step
 V = [("g", 5.5, 9., .3), ("d", 0., .001, .0001), ("d2", 0., .001, .0001)]+[("wk%d" % i, 12., 36., 4.) for i in range(6)]+[("Ltail", 800., float(os.environ.get("LMAX", 8000.)), 600.), ("Rt", 25., 75., 5.), ("Rh", 15., 80., 5.), ("Lt", 25e-12, 60e-12, 5e-12), ("off", -8., 8., 1.), ("c0", -.08, .1, .02), ("c1", -.4, .05, .03), ("c2", -.12, .12, .02), ("c3", -.08, .08, .015)]

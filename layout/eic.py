@@ -63,7 +63,7 @@ cval = lambda k: (1.5*k[0]*k[1]+.08*(k[0]+k[1]))*1e-15
 R = dict(RSN=("rppd", 12., .5), RCC=("rppd", 8., .5), RBT=("rppd", 2., .5), RI=rp(20., D["Rti"]), RTR=("rppd", 4., .655), RBH=("rppd", 2., 7.42), RBB=("rppd", .5, 5.5), RBK=("rsil", 1., round(g5((D.get("Rbk", 20.)*1.-9)/7), 3))); M = dict(CB=(50., 12.), CBL=(27., 12.), CSN=(16.3, 16.3), CT=(18.3, 18.3), CZ=(88., 32.), CV=(18., 18.))
 CA34, EDGE = .0672, .3          # Metal3 - Metal4 overlap: fF/um2 and effective widening per edge (um), from sim/cx2d.py
 CELL = []
-if AB: R["RTH"] = rp(4.7, 4*sum(REl[1:NS])/(NS-1)/(8/6))          # emitter resistor of the 2-finger replica: 4 x that of an 8-finger head transistor
+if AB: _r = 4*sum(REl[1:NS])/(NS-1)/(8/6); R["RTH"] = rp(max(4.7, g2(math.ceil(201/_r*20)/20)), _r)          # emitter resistor of the 2-finger replica: 4 x that of an 8-finger head transistor; wide enough for the 0.5 um minimum length
 def reab(r): w = min(g2(math.ceil(201/r*20)/20), 24.); return rp(w, r) if 201/r <= 24 else rs(24., r)
 def cq(c): w, h = mimh(c, 4.); return (w, h) if w >= 1.8 else (max(1.5, mimh(c, 2.5)[0]), 2.5)          # small station capacitors: narrower plate, 1.5 um minimum
 CCW = round(round((-.16+math.sqrt(.16**2+6*D.get('Cc', 2e-14)*1e15))/3*20)/20, 2)

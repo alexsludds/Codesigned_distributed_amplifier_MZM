@@ -1,0 +1,12 @@
+replica resistor 41.3 ohm, IREF 2.09 mA for 119 mA in the head
+fixed IREF, 0 C        head current 102 mA
+fixed IREF, 100 C      head current 131 mA
+fixed IREF, fast HBT   head current 126 mA
+fixed IREF, slow HBT   head current 112 mA
+fixed IREF, R +10 %    head current 116 mA
+fixed IREF, R -10 %    head current 122 mA
+eye, fixed IREF, 0 C   TDECQ 1.80 OMA -2.92 sum -4.72 ER 10.4 | S11 -12.6, 53 GHz -5.2 dB, phase 2.05 rad | VCE cascode 0.50..2.93 V | supply current quiescent 118, average 126 mA
+eye, fixed IREF, 100 C TDECQ 1.92 OMA -2.99 sum -4.91 ER 9.9 | S11 -12.8, 53 GHz -6.0 dB, phase 2.05 rad | VCE cascode 0.51..2.86 V | supply current quiescent 147, average 152 mA
+eye, fixed IREF, slow  TDECQ 2.10 OMA -3.32 sum -5.41 ER 8.5 | S11 -13.6, 53 GHz -7.6 dB, phase 1.85 rad | VCE cascode 0.68..2.75 V | supply current quiescent 134, average 138 mA
+eye, fixed IREF, fast  TDECQ 2.57 OMA -2.68 sum -5.25 ER 12.1 | S11 -11.8, 53 GHz -4.1 dB, phase 2.19 rad | VCE cascode 0.37..3.01 V | supply current quiescent 128, average 138 mA
+eye with the mirror   TDECQ 1.83 OMA -2.95 sum -4.78 ER 10.2 | S11 -12.7, 53 GHz -5.7 dB, phase 2.06 rad | VCE cascode 0.52..2.91 V | supply current quiescent 135, average 141 mA

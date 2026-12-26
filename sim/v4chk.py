@@ -2,7 +2,7 @@
 every corner is re-biased by the replica mirror to the nominal quiescent head current; wiring of the crossed capacitors comes from the design file ("dk")"""
 import sys; A = sys.argv[:]; sys.argv = sys.argv[:1]
 from abt import *
-D = asbuilt() if A[1] == "asbuilt" else json.load(open(A[1])); W = json.loads(os.environ.get("KW", "{}")); IQ = sum(dc(D, **W)["I"][:D["NS"]]); OUT = "../results/v5_" if A[1] == "asbuilt" else A[1].replace(".json", "_")
+D = asbuilt() if A[1] == "asbuilt" else json.load(open(A[1])); W = json.loads(os.environ.get("KW", "{}")); IQ = sum(dc(D, **W)["I"][:D["NS"]]); OUT = "../results/v6_" if A[1] == "asbuilt" else A[1].replace(".json", "_")
 def corner(k): k = dict(k); s = k.pop("scale", 1.); return f(biasab(D, IQ, **{**W, **k}) if k and D.get("VBH") else D, **{**W, **k, "scale": s})
 def safe(k):
     try: return corner(k)

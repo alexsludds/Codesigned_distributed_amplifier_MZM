@@ -1,4 +1,4 @@
-"""Picture of the version 5 junction as drawn (family5.json, body dose scale from layout/design.json): docs/junction.png"""
+"""Picture of the junction as drawn (mask recipe in family5.json, body dose scale from layout/design.json): docs/junction.png"""
 import sys, json, numpy as np, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt; from matplotlib.colors import LinearSegmentedColormap
 from family import *; from pn import *; import pn
 B = json.load(open(H+"/family5.json"))["recipe"]; js = json.load(open(H+"/../layout/design.json"))["js"]; hs, h1, d1, d2, hw = B["hs"], B["h1"], B["d1"], B["d2"], B["W"]/2

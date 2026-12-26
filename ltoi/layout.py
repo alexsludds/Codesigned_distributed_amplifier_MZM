@@ -32,7 +32,7 @@ def kit(n, x, y, port, flip=False):
     p = KP[n]["ports"]; q = p[port]; s = -1 if flip else 1; t = db.DTrans(2 if flip else 0, False, x-s*q["x"], y-s*q["y"]); top.insert(db.DCellInstArray(KC[n].cell_index(), t)); return {k: (x+s*(v["x"]-q["x"]), y+s*(v["y"]-q["y"])) for k, v in p.items()}
 # ---------------------------------------------------------------- geometry
 YR, YE, G = 68., 13.5, 30.; XC = E["XC"]; ex0, ey0, ex1, ey1 = E["box"]; g = round(D["g"], 2); d = round(D["d"], 1) if D["d"] >= 1. else 0.; PIL = [(n, x, -y) for n, x, y in E["pillars"]]; xh = XC[0]-30.; xe = round(XC[-1]+D["Ltail"], 1); RPD, RPL = E["rpad"], E["rpil"]
-kx = np.linspace(xh, xe, len(D["wk"])); wr_ = lambda x: float(np.interp(x, kx, D["wk"])); wh, XH1, XH2 = D.get("wh", 0.), 1740., 1940.; wr = lambda x: wr_(x) if not wh or x > XH2 else wh+(wr_(x)-wh)*max(0., (x-XH1)/(XH2-XH1)); YA = (-YR+YE+d+g/2, YR+YE+d+g/2); YM = sum(YA)/2; YPAD, YGR = max(-ey0, ey1)+110., 340.          # arms, their mid-line, bond pad row, edge of the Metal1 ground
+kx = np.linspace(xh, xe, len(D["wk"])); wr_ = lambda x: float(np.interp(x, kx, D["wk"])); wh, XH1, XH2 = D.get("wh", 0.), XC[7]+77., XC[7]+277.; wr = lambda x: wr_(x) if not wh or x > XH2 else wh+(wr_(x)-wh)*max(0., (x-XH1)/(XH2-XH1)); YA = (-YR+YE+d+g/2, YR+YE+d+g/2); YM = sum(YA)/2; YPAD, YGR = max(-ey0, ey1)+110., 340.          # arms, their mid-line, bond pad row, edge of the Metal1 ground
 yg0 = YE+2*d+g          # near edge of the ground on the light side, from the rail centre
 # ---------------------------------------------------------------- rails (Metal1 + Metal2), grounds
 X = np.unique(np.r_[kx, xh, xe, XH1, XH2]); LOW = lambda c, x: c+YE-wr(x)

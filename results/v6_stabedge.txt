@@ -1,0 +1,10 @@
+nominal CXF 1.20 fF, tie q, wire {'LXF': 4.5e-11, 'CXW': 6e-15, 'CXN': 'q', 'RXF': 9.0}
+cross x1.00 (1.20 fF) loops x1.3 re-biased: 0.8 ns 0.0134 mV, end 0.0141 mV, 260 GHz
+cross x1.30 (1.56 fF) loops x1.3 re-biased: 0.8 ns 0.0372 mV, end 0.0372 mV, 99 GHz
+cross x1.60 (1.92 fF) loops x1.3 re-biased: 0.8 ns 12.7351 mV, end 12.7351 mV, 99 GHz
+cross x1.90 (2.28 fF) loops x1.3 re-biased: 0.8 ns 1412.6487 mV, end 1412.6487 mV, 100 GHz
+cross x1.00 (1.20 fF) loops x1.6 re-biased: 0.8 ns 0.0250 mV, end 0.0250 mV, 97 GHz
+cross x1.30 (1.56 fF) loops x1.6 re-biased: 0.8 ns 4.6552 mV, end 4.6552 mV, 98 GHz
+cross x1.60 (1.92 fF) loops x1.6 re-biased: 0.8 ns 1324.5438 mV, end 1324.5438 mV, 99 GHz
+cross x1.15 (1.38 fF) loops x1.3 bias not corrected: 0.8 ns 0.0096 mV, end 0.0096 mV, 258 GHz
+cross x1.40 (1.68 fF) loops x1.3 bias not corrected: 0.8 ns 0.0486 mV, end 0.0486 mV, 99 GHz

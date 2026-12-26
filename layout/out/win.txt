@@ -6,8 +6,6 @@ window 4 metal1 finished {}
 window 5 metal1 finished {}
 window 6 metal1 finished {}
 window 7 metal1 finished {}
-window 8 metal1 finished {}
-window 9 metal1 finished {}
 window 0 metaln finished {}
 window 1 metaln finished {}
 window 2 metaln finished {}
@@ -16,6 +14,4 @@ window 4 metaln finished {}
 window 5 metaln finished {}
 window 6 metaln finished {}
 window 7 metaln finished {}
-window 8 metaln finished {}
-window 9 metaln finished {}
-reports 20 of 20 | violations away from the cuts 0 {}
+reports 16 of 16 | violations away from the cuts 0 {}

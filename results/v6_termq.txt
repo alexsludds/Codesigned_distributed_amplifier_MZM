@@ -1,0 +1,13 @@
+as drawn                             OMA-TDECQ -4.781 TDECQ 1.83 OMA -2.95
+Rt x0.7                              OMA-TDECQ -4.836 TDECQ 1.82 OMA -3.01
+Rt x0.85                             OMA-TDECQ -4.786 TDECQ 1.81 OMA -2.98
+Rt x1.15                             OMA-TDECQ -4.793 TDECQ 1.86 OMA -2.93
+Rt x1.35                             OMA-TDECQ -4.834 TDECQ 1.93 OMA -2.91
+Rh x0.7                              OMA-TDECQ -4.989 TDECQ 1.72 OMA -3.27
+Rh x0.85                             OMA-TDECQ -4.811 TDECQ 1.73 OMA -3.08
+Rh x1.15                             OMA-TDECQ -4.816 TDECQ 1.96 OMA -2.86
+Rh x1.35                             OMA-TDECQ -4.951 TDECQ 2.18 OMA -2.77
+all R x1.1                           OMA-TDECQ -4.872 TDECQ 1.81 OMA -3.06
+all R x1.1, Rt and Rh trimmed back   OMA-TDECQ -4.881 TDECQ 1.73 OMA -3.15
+all R x0.9                           OMA-TDECQ -4.729 TDECQ 1.89 OMA -2.84
+all R x0.9, Rt and Rh trimmed back   OMA-TDECQ -4.776 TDECQ 2.02 OMA -2.76

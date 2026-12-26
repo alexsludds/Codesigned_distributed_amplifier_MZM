@@ -7,3 +7,6 @@ layout/out/lvs*/
 layout/out/drc*/
 layout/out/cells.gds
 render/draft_*
+# raw segments of the SSPRQ run, recreated by sim/ssprq.py
+results/ssprq/*.npy
+results/*.done

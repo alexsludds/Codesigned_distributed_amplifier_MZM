@@ -1,0 +1,10 @@
+head quiescent 119 mA, VBH 0.933, CXF 1.20 fF, Rbs 3.5
+cold                 TDECQ 1.86 OMA -2.80 sum -4.66 ER 11.1 | S11 -12.6, 53 GHz -5.0 dB, phase 2.14 rad | VCE cascode 0.50..3.10 V | supply current quiescent 136, average 142 mA
+hbt_bcs              TDECQ 1.84 OMA -2.75 sum -4.59 ER 11.5 | S11 -12.6, 53 GHz -4.6 dB, phase 2.20 rad | VCE cascode 0.41..3.08 V | supply current quiescent 136, average 145 mA
+R_hi                 TDECQ 1.82 OMA -3.02 sum -4.83 ER 9.7 | S11 -13.7, 53 GHz -5.9 dB, phase 2.01 rad | VCE cascode 0.54..2.87 V | supply current quiescent 135, average 140 mA
+C_hi                 TDECQ 1.83 OMA -2.93 sum -4.76 ER 10.4 | S11 -12.4, 53 GHz -5.5 dB, phase 2.09 rad | VCE cascode 0.50..2.94 V | supply current quiescent 136, average 142 mA
+V_hi                 TDECQ 1.70 OMA -3.09 sum -4.79 ER 9.5 | S11 -12.7, 53 GHz -5.4 dB, phase 2.02 rad | VCE cascode 0.55..2.99 V | supply current quiescent 136, average 142 mA
+slow                 TDECQ 2.09 OMA -3.31 sum -5.41 ER 8.5 | S11 -13.6, 53 GHz -7.6 dB, phase 1.86 rad | VCE cascode 0.68..2.76 V | supply current quiescent 135, average 139 mA
+Cj_hi                TDECQ 1.94 OMA -3.00 sum -4.94 ER 9.8 | S11 -12.7, 53 GHz -6.4 dB, phase 2.00 rad | VCE cascode 0.55..2.85 V | supply current quiescent 136, average 142 mA
+L_hi                 TDECQ 1.87 OMA -2.89 sum -4.77 ER 10.6 | S11 -12.7, 53 GHz -5.6 dB, phase 2.11 rad | VCE cascode 0.50..2.91 V | supply current quiescent 136, average 142 mA
+fast, drive x0.85    TDECQ 1.73 OMA -3.03 sum -4.76 ER 10.0 | S11 -11.9, 53 GHz -4.0 dB, phase 2.06 rad | VCE cascode 0.44..2.95 V | supply current quiescent 136, average 143 mA

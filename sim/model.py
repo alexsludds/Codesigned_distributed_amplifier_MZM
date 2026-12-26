@@ -16,7 +16,7 @@ tab = lambda T, k, w: np.interp(w, [q["w"] for q in T], [q[k] for q in T])
 NG, CJ0, VBI, MJ, RSJ, LOSS, LPAS = 3.9, 325e-15, .9, .304, 2.1, 16.4, float(os.environ.get('LPAS', .5))      # fF/mm, ohm mm, dB/cm (doped, undoped)
 _vv = np.array([0, 1, 2, 3, 4, 5, 6.]); _vp = np.array([.75, 1.02, 1.26, 1.56, 1.78, 1.88, 1.90])*1.50/1.56
 vpil = lambda v: np.interp(v, _vv, _vp); cj = lambda v: CJ0*(1+v/VBI)**-MJ
-_FJ = os.environ.get("JFAM", H+"/../junction/family5.json"); FAM = json.load(open(_FJ))["fam"] if os.path.exists(_FJ) else None; UL = json.load(open(H+"/../data/picuc_line.json")) if os.path.exists(H+"/../data/picuc_line.json") else None
+_FJ = os.environ.get("JFAM", H+"/../junction/family6.json"); FAM = json.load(open(_FJ))["fam"] if os.path.exists(_FJ) else None; UL = json.load(open(H+"/../data/picuc_line.json")) if os.path.exists(H+"/../data/picuc_line.json") else None
 def jt(js, V=None):
     """simulated junction family (junction/family.py), body dose scale js: tables phi(V) rad/mm, C(V) F/mm, Rs ohm mm, doped loss dB/cm"""
     x = np.log(js); S = [np.log(q["s"]) for q in FAM]; g = lambda k: np.exp([np.interp(x, S, np.log(np.maximum(1e-9, [q[k][i] for q in FAM]))) for i in range(len(FAM[0]["V"]))]); v = np.array(FAM[0]["V"]); t = dict(V=v, phi=g("phi"), C=g("C")*1e-15, Rs=g("Rs"), loss=g("loss")); t["phi"][0] = 0

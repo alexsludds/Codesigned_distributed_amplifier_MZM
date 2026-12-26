@@ -1,0 +1,2 @@
+head quiescent 120 mA, VBH 0.942, CXF 1.31 fF, Rbs 3.5
+pattern 1            TDECQ 1.85 OMA -3.01 sum -4.87 ER 14.0 | S11 -12.1, 53 GHz -5.9 dB, phase 2.46 rad | VCE cascode 0.56..2.85 V | supply current quiescent 136, average 141 mA
