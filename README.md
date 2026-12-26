@@ -1,4 +1,15 @@
-# Distributed driver with line-embedded CTLEs, flip-chipped on an undercut travelling-wave MZM
+# Codesigned Distributed Amplifier + Traveling Wave MZM
+This project co-designs a distributed amplifier modulator driver for flip-chip bonding with a traveling wave MZM PIC. The amplifier is in a 130nm SiGe process (IHP SG13G2). Two PICs are designed for this EIC, one in a generic 220nm silicon photonic process, where I made some assumptions about using very light lateral junction doping with long PN junctions to give the best overall performance. The second PIC is in a public O-band Lithium Tantalate PDK (you can probably do the same design in Lithium Niobate).
+The novel parts of this co-optimization in my mind are:
+1. Distributing feedback CTLE stages along the MZM traveling wave section to "fix" frequency dependent loss.
+2. Optimizing the taper widths along both the MZM and EIC transmission lines
+3. The general co-optimization of these two chips for each other.
+
+
+#Disclaimer
+This project (including EIC + PIC layout + verification) is mostly vibe coded. I wanted to see how well Opus 5.6 could take an architectural idea I had for this distributed CTLE along a traveling wave MZM and implement it.
+
+#Summary
 
 106.25 GBd PAM4, O-band. EIC in IHP SG13G2, PIC in a generic 220 nm SOI process with a lateral junction and substrate undercut, joined by 95 copper micro-pillars (20 um, 15 um gap).
 
