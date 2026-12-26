@@ -1,5 +1,5 @@
 """PIC checks: generic silicon-photonics width / space / enclosure rules (not a foundry deck), junction sanity, and a net check (metals + silicon contacts; resistors and heaters cut) against the expected net list."""
-import sys, os, json, collections, klayout.db as db; J = json.load(open(os.path.dirname(os.path.abspath(__file__))+"/../junction/family5.json"))["recipe"]; OV = J["xB"]-J["xP"]          # designed overlap of the body implants
+import sys, os, json, collections, klayout.db as db; J = json.load(open(os.path.dirname(os.path.abspath(__file__))+"/../junction/junction.json"))["recipe"]; OV = J["xB"]-J["xP"]          # designed overlap of the body implants
 f = sys.argv[1] if len(sys.argv) > 1 else "out/pic.gds"; ly = db.Layout(); ly.read(f); t = ly.top_cell(); u = lambda v: round(v/ly.dbu); reg = lambda *l: db.Region(t.begin_shapes_rec(ly.layer(*l))).merged(); bad = 0
 R = dict(core=((1, 0), .145, .2), slab=((3, 0), .4, .3), slab150=((2, 0), .4, .4), undercut=((48, 0), 8., 8.), N=((20, 0), .4, .4), P=((21, 0), .4, .4), Np=((22, 0), .4, .4), Pp=((23, 0), .4, .4), Npp=((24, 0), .4, .4), Ppp=((25, 0), .4, .4), VC=((40, 0), .5, .5), M1=((41, 0), 1., 1.), V1=((44, 0), .5, .5), M2=((45, 0), 2., 2.), heater=((47, 0), 1.5, 2.), opening=((46, 0), 10., 10.))
 G = {n: reg(*l) for n, (l, w, s) in R.items()}

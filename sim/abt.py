@@ -1,6 +1,6 @@
 """Class-AB head at transistor level against the class-A one. abt.py"""
 from tapscan0 import *
-B = {**(json.load(open("../results/P1.json")) if os.path.exists("../results/P1.json") else {**asbuilt(), "CXF": 3e-15})}; NS = B["NS"]; IA = sum(B["I"][:NS])
+B = {**asbuilt(), "CXF": 3e-15}; NS = B["NS"]; IA = sum(B["I"][:NS])
 def mk(q, re, c1=None, vch=2.35, **k):
     D = json.loads(json.dumps(B)); D["REl"] = [r*re if i < NS else r for i, r in enumerate(D["REl"])]; D["Cz"] = [c/re**.5 if i < NS else c for i, c in enumerate(D["Cz"])]; D["VCH"] = vch; D.update(k)
     if c1 is not None: D["c"][1] = c1

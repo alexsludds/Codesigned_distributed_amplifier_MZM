@@ -1,3 +1,0 @@
-"""ring test (fast corner, base loops x1.3, crossed capacitor x1.15) against crossed-capacitor value, wire and tie point: ringscan.py CXF RXF LXF_pH TIE"""
-import sys, os; a = sys.argv[1:]; sys.argv = ["polish3.py", "../results/P7s.json", "x", "0"]; s = open("polish3.py").read(); exec(s[:s.rindex('if __name__ == "__main__":')])
-D = json.load(open("../results/P7s.json")); D["CXF"] = float(a[0])*1e-15; D["dk"].update(RXF=float(a[1]), LXF=float(a[2])*1e-12, CXN=a[3], CXW=6e-15 if a[3] == "q" else 1e-15); m = tran(D, dt=.4e-12)["P"]; r = o3(m); print(*a, "ring %.3f mV" % (1e3*ring(D)), "link %.3f TDECQ %.2f" % (r["oma_dB"]-r["tdecq"], r["tdecq"]), flush=True)

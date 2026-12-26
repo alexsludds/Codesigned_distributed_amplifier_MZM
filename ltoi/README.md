@@ -1,20 +1,20 @@
-# O-band lithium tantalate modulator for the version 5 driver chip
+# Lithium tantalate design: O-band modulator and its driver chip
 
-A drop-in alternative to the silicon PIC: same 95 copper pillars at the positions of the version 5 driver chip (`../reference_v5/eic_fill.gds`), no change to that chip. The current silicon PIC (version 6) has moved on to a new driver chip, which does not fit this PIC. Layers and optical cells come from the open Luxtelligence `ltoi300` kit (MIT, github.com/Luxtelligence/lxt_pdk_gf, commit d16db6a).
+relOMA - TDECQ **-2.74 dB** on the full SSPRQ pattern. The PIC takes the 95 copper pillars of its own driver chip in `driver/`; the driver chip of the silicon design does not fit. Layers and optical cells come from the open Luxtelligence `ltoi300` kit (MIT, github.com/Luxtelligence/lxt_pdk_gf, commit d16db6a).
 
 | File | What it is |
 |---|---|
 | `out/pic.gds` | **PIC**, 18.4 x 1.21 mm |
+| `driver/layout/out/eic_fill.gds` | **EIC**, with fill, 6.67 x 0.59 mm. `eic.gds` is the same without fill, `eic.cdl` the LVS netlist |
 | `out/assembly.gds` | PIC with the flipped driver chip on top |
 | `design.json` | design values (electrode, terminations, Tx taps, level table) |
 | `docs/` | layout pictures, eyes, response |
-| `reference_v4driver/` | the earlier PIC, tuned for driver version 4 (-2.70 dB) |
 
 ## How it fits the bump map
-The rail bumps CP and CN sit at y = -/+68 um. Each arm runs in a 5.5 um gap on the **same** side of its own rail, so opposite rail voltages push the two arms in opposite directions. Both rails sit at 3.3 V dc; that field is the same in both arms and cancels. The old anode bump (VA) now lands on the centre ground: tie VA to 0 V. Grounds are tied together by 37 Metal2 bridges over the rails.
+The rail bumps CP and CN sit at y = -/+68 um. Each arm runs in a 5.5 um gap on the **same** side of its own rail, so opposite rail voltages push the two arms in opposite directions. Both rails sit at 3.3 V dc; that field is the same in both arms and cancels. The VA bump, the anode supply in a silicon PIC, lands on the centre ground: tie VA to 0 V. Grounds are tied together by 37 Metal2 bridges over the rails.
 
 ## Result (transistor-level driver, 106.25 GBd PAM4, 60 C, 802.3dj draft TDECQ, modulator only)
-| | silicon version 6 (own driver) | lithium tantalate |
+| | silicon design | lithium tantalate |
 |---|---|---|
 | **relOMA - TDECQ, full SSPRQ, 11 uH supply choke** | -4.89 dB | **-2.74 dB** |
 | relOMA - TDECQ, 70 GHz SerDes | -4.78 dB | **-2.57 dB** |
@@ -29,7 +29,7 @@ All rows except the first, and the figures below, use a 183-symbol pattern. relO
 
 - 15 corners: -2.39 to -3.20 dB. Two unseen data patterns: -2.40 and -2.57 dB.
 - Electrode loss +30 %: -3.07. Electrode index +5 %: -3.17. V pi L 10 % worse: -2.73. Stations off: -2.87.
-- Shorter electrodes: 14.1 mm (16.5 mm chip) gives -2.68 dB; 12.1 mm is about 0.3 dB worse (quick model); one short enough for a 10 mm chip about 1 dB worse (quick model, driver v4).
+- Shorter electrodes: 14.1 mm (16.5 mm chip) gives -2.68 dB; 12.1 mm is about 0.3 dB worse (quick model); one short enough for a 10 mm chip about 1 dB worse (quick model).
 - Stability: all 30 kick tests ring down. Two fast-corner cases end above the 0.01 mV limit: base loops x1.6 (0.039 mV) and 100 pH of supply inductance (0.014 mV, about the same as with silicon). The rails are only 9 um wide under the head for this reason: with 17 to 27 um the driver rang at 104 GHz.
 
 ## Assumptions to confirm with the foundry
@@ -41,4 +41,4 @@ All rows except the first, and the figures below, use a 183-symbol pattern. relO
 - Electrode from 2-D field solutions, no 3-D simulation. V pi L used: 2.14 V cm push-pull (own calculation; the kit says 2.2 for its electrode).
 
 ## Rebuild
-`layout.py EIC.json design.json out`, `check.py EIC.json out EIC.gds`, `assembly.py out EIC.gds`, `verify.py design.json nominal|sens|corners|stab SHARD OF`. The bump map is read from the EIC.json argument (here `../reference_v5/eic.json`), so it can follow a later driver chip; the electrode must then be re-tuned (`sm.py opt`, `tune.py`). `v5/` and `v4/` are frozen copies of the link models; the environment variable `DRV` selects one (default v5).
+`layout.py EIC.json design.json out`, `check.py EIC.json out EIC.gds`, `assembly.py out EIC.gds`, `verify.py design.json nominal|sens|corners|stab SHARD OF`. The bump map is read from the EIC.json argument (here `driver/layout/out/eic.json`), so it can follow a later driver chip; the electrode must then be re-tuned (`sm.py opt`, `tune.py`). `driver/` holds the driver chip, its layout generator (`driver/layout/eic.py`) and its transistor-level link model. `runv.sh design.json` runs all checks; `eye.py` and `fig.py out docs` draw the pictures.

@@ -1,6 +1,6 @@
 """Fast 802.3dj draft receiver (15-tap FFE + 1-tap DFE) and large-signal emitter-coupled pair, adapted from the near-packaged driver project; final numbers come from tdecq.py on transistor-level waveforms."""
 import numpy as np; from scipy.special import erfc; from scipy.optimize import minimize; from scipy.signal import bessel
-FN = 53.125e9; BAUD = 106.25e9; OS = 32; NF, NP = 15, 3; TS = 1/BAUD; S0 = (1/6/3.414)**2; FTX = float(__import__('os').environ.get('FTX', 70e9))          # SerDes bandwidth: 70 GHz from version 5 on, 55 GHz (FTX=55e9) for versions 1 to 4
+FN = 53.125e9; BAUD = 106.25e9; OS = 32; NF, NP = 15, 3; TS = 1/BAUD; S0 = (1/6/3.414)**2; FTX = float(__import__('os').environ.get('FTX', 70e9))          # SerDes bandwidth
 def serdes(f, f3=None): f3 = f3 or FTX; s = 1j*np.asarray(f, float)/f3*2.114; return 105/(105+105*s+45*s**2+10*s**3+s**4)*np.exp(s)
 def bess(f): s = 2.1139*1j*np.asarray(f)/FN; return 105/(105+105*s+45*s**2+10*s**3+s**4)
 def prbs(n, order=7, seed=1):

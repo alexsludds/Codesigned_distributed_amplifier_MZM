@@ -16,7 +16,7 @@ tab = lambda T, k, w: np.interp(w, [q["w"] for q in T], [q[k] for q in T])
 NG, CJ0, VBI, MJ, RSJ, LOSS, LPAS = 3.9, 325e-15, .9, .304, 2.1, 16.4, float(os.environ.get('LPAS', .5))      # fF/mm, ohm mm, dB/cm (doped, undoped)
 _vv = np.array([0, 1, 2, 3, 4, 5, 6.]); _vp = np.array([.75, 1.02, 1.26, 1.56, 1.78, 1.88, 1.90])*1.50/1.56
 vpil = lambda v: np.interp(v, _vv, _vp); cj = lambda v: CJ0*(1+v/VBI)**-MJ
-_FJ = os.environ.get("JFAM", H+"/../junction/family6.json"); FAM = json.load(open(_FJ))["fam"] if os.path.exists(_FJ) else None; UL = json.load(open(H+"/../data/picuc_line.json")) if os.path.exists(H+"/../data/picuc_line.json") else None
+_FJ = os.environ.get("JFAM", H+"/../junction/junction.json"); FAM = json.load(open(_FJ))["fam"] if os.path.exists(_FJ) else None; UL = json.load(open(H+"/../data/picuc_line.json")) if os.path.exists(H+"/../data/picuc_line.json") else None
 def jt(js, V=None):
     """simulated junction family (junction/family.py), body dose scale js: tables phi(V) rad/mm, C(V) F/mm, Rs ohm mm, doped loss dB/cm"""
     x = np.log(js); S = [np.log(q["s"]) for q in FAM]; g = lambda k: np.exp([np.interp(x, S, np.log(np.maximum(1e-9, [q[k][i] for q in FAM]))) for i in range(len(FAM[0]["V"]))]); v = np.array(FAM[0]["V"]); t = dict(V=v, phi=g("phi"), C=g("C")*1e-15, Rs=g("Rs"), loss=g("loss")); t["phi"][0] = 0
@@ -28,18 +28,18 @@ for _T in (PL, BL, UL or []):
     for _q in _T: _q["Ctop"] += CSI
 # interconnect
 LRISE, LRISC, LPIL, CPADE, CPADP, CWO, CWB, LBT = 27.7e-12, 15e-12, 16e-12, 10e-15, 6e-15, 5e-15, 5.5e-15, 12.4e-12
-# surroundings of the electrode and packaging. legacy: no EIC over the line between the stations; old: 40 um gap, 35 um pillars, EIC as drawn before; new: 15 um gap, 20 um pillars, wide ground slot, EIC substrate etched away between the stations, undercut also under the head (em/tables.py)
+# surroundings of the electrode and packaging. legacy: no EIC over the line between the stations; new: 15 um gap, 20 um pillars, wide ground slot, EIC substrate etched away between the stations, undercut also under the head (em/tables.py)
 ENVT = os.environ.get("ENVT", "new")
 if ENVT != "legacy":
     _E = lambda n: json.load(open(H+f"/../data/env_{n}.json")); _mx = lambda *a: [{k: sum(f*T[i][k] for f, T in a) for k in a[0][1][i]} for i in range(4)]
-    PL, BL, UL = (_E("old_head"), _E("old_span_si"), _E("old_span")) if ENVT == "old" else (_mx((.37, _E("headv")), (.18, _E("headvu")), (.45, _E("headu"))), _E("span_si"), _E("span"))
+    PL, BL, UL = (_mx((.37, _E("headv")), (.18, _E("headvu")), (.45, _E("headu"))), _E("span_si"), _E("span"))
     for _T in (PL, BL, UL):
         for _q in _T: _q["Ctop"] += CSI
 if ENVT == "new": LPIL, CPADE, CPADP = 8e-12, 4e-15, 2.5e-15
-CST = dict(legacy=60., old=110., new=115.)[ENVT]          # EIC metal over the electrode within this distance of a station
+CST = dict(legacy=60., new=115.)[ENVT]          # EIC metal over the electrode within this distance of a station
 CHK = dict(k=3, C=45e-15, L=.3e-9, Lc=1e-6, Rc=1000., Cc=8e-15, Rdc=.7)          # collector feed: line and bond pad, bond lead, broadband coil (L, parallel R and C), dc resistance; connected at head cell k
 def ychk(): w = 1j*W; return w*CHK["C"]+1/(CHK["Rdc"]+w*CHK["L"]+1/(1/(w*CHK["Lc"])+1/CHK["Rc"]+w*CHK["Cc"]))
-PASSIVE = dict(guides=.10, split1x2=.10, comb2x2=.10, rib_strip=.04); FIBRE = 1.0          # approved passive losses, dB: on-chip routing in total, each coupler, both transitions; fibre edge coupler, each
+PASSIVE = dict(guides=.10, split1x2=.10, comb2x2=.10, rib_strip=.04)           # approved passive losses, dB: on-chip routing in total, each coupler, both transitions
 LGAP = LPAS          # the guide stays an undoped partial-etch rib in the junction-free station gaps
 P0 = dict(kind="co", N=8, Itot=.1, pitch=200., m1=0., m2=0., RE=32., Rz=45., Cz=200e-15, cz1=0., wi0=3., wi1=3., Rti=50., w0=14., w1=30., F0=.9, F1=.9, Rh=60., Rt=35., Lt=0., ext=.5, exh=.3, Ltail=600., w2=20., w3=20., F2=.93, Vc=3.1, off=10.,
           c=(0., -.1, 0., 0.), veff=.9, NJ=1., lx=0., Lm=1.25, dd=0, mx=0., gp=0., kst=2.2, kcs=.92, wo0=2.5, wo1=5., Rb=60., wm=20., T=60., xe=0., Va=0., re1=0., uc=0., cov=0.)     # cov: length of the tail still under the EIC      # xe: light joins the electrode at this fraction of the tap region (no junction before it)

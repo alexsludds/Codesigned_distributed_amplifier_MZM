@@ -3,7 +3,6 @@ ssprq.py run  si|lt SEG     transient of one segment -> results/ssprq/<tag>_<SEG
 ssprq.py lf   si|lt         low-frequency response of the collector chokes (left out of the segments, applied to the whole pattern afterwards)
 ssprq.py eval si|lt [LX]    TDECQ of the whole pattern; LX: extra low-frequency inductor in series with the 1 uH coil, H (default 0, 'inf' = no wander)
 env OUT names the result, DES a design file other than the drawn one (si), TXF a transmitter file {c, off, lut}.
-BASE: folder with design.json, tx.json, out/eic.json, out/pic.json of an archived version (set JFAM to its junction file and OUT to a new name).
 Pattern: P. Anslow, IEEE P802.3bs logic ad hoc, April 2016 (anslow_01_0416_logic): three PRBS31 sections (first 31 bits 00000002, 34013FF7, 0CCCCCCC, MSB first; 10924, 10922, 10922 bits), sent twice, Gray coded,
 second pass inverted, then the same again with the first and last bit removed."""
 import sys, os, json, numpy as np; A = sys.argv[:]; H = os.path.dirname(os.path.abspath(__file__)); sys.argv = A[:1]; RS_ = H+"/../results/ssprq"; os.makedirs(RS_, exist_ok=True)
@@ -19,10 +18,7 @@ def pattern():
 def load(tag):
     if tag == "lt": sys.path.insert(0, H+"/../ltoi"); import lt; D = lt.put(lt.base(), json.load(open(os.environ.get("DES", H+"/../ltoi/design.json"))))
     else:
-        import final; b = os.environ.get("BASE")
-        if b: final.L_ = b+"/"
-        D = final.asbuilt()
-        if b: D.update(json.load(open(b+"/tx.json")))
+        import final; D = final.asbuilt()
     if tag == "si" and os.environ.get("DES"): D = json.load(open(os.environ["DES"]))
     if os.environ.get("TXF"): D.update(json.load(open(os.environ["TXF"])))
     return D

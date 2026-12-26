@@ -1,9 +1,0 @@
-{
- "fast cm": "decays (first 244 mV, 0.8 ns 0.001, end 0.0001 mV, 213 GHz at v(bn11))",
- "fast, CTLE x1.4 dm": "decays (first 261 mV, 0.8 ns 0.034, end 0.0005 mV, 121 GHz at v(cn9))",
- "fast, base loops x1.6 alt": "decays (first 215 mV, 0.8 ns 0.016, end 0.0003 mV, 204 GHz at v(bp8))",
- "fast, emitter ground L x4 cm": "decays (first 249 mV, 0.8 ns 0.001, end 0.0001 mV, 213 GHz at v(bn11))",
- "fast, cross C x1.4 dm": "NOT DECAYED (first 264 mV, 0.8 ns 0.231, end 0.0116 mV, 101 GHz at v(cp7))",
- "fast, supply 100 pH alt": "decays (first 215 mV, 0.8 ns 0.009, end 0.0002 mV, 204 GHz at v(bp8))",
- "fast, loops x1.3, cross x1.15 cm": "decays (first 234 mV, 0.8 ns 0.001, end 0.0001 mV, 213 GHz at v(bp11))"
-}

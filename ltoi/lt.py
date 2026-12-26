@@ -1,6 +1,6 @@
-"""Link model: driver chip DRV (v5 by default; frozen copies in v5/ and v4/, transistor level) on the lithium tantalate electrode. Replaces the silicon electrode, junction, optical index and loss of DRV/sim/deck.py; the driver netlist is untouched.
+"""Link model: driver chip in driver/ (transistor level) on the lithium tantalate electrode. Replaces the silicon electrode, junction, optical index and loss of driver/sim/deck.py; the driver netlist is untouched.
 design keys added: g light gap, d stub depth under the driver chip, d2 stub depth beyond its edge (um); wk rail widths at equidistant knots; Ltail electrode after the last station"""
-import os, sys, json, glob, warnings, numpy as np; warnings.filterwarnings("ignore"); H = os.path.dirname(os.path.abspath(__file__)); DRV = os.environ.get("DRV", "v5"); sys.path.insert(0, H+"/"+DRV+"/sim"); _a = sys.argv; sys.argv = sys.argv[:1]
+import os, sys, json, glob, warnings, numpy as np; warnings.filterwarnings("ignore"); H = os.path.dirname(os.path.abspath(__file__)); DRV = "driver"; sys.path.insert(0, H+"/"+DRV+"/sim"); _a = sys.argv; sys.argv = sys.argv[:1]
 import deck, tapscan0, rx, model as M; from deck import tran, ac, dc, score, biasab; from scipy.interpolate import RegularGridInterpolator as RGI; sys.argv = _a
 import tables as T_
 K1 = .5209e-2*1e-6*1e6          # V m per um of gap over field factor (mode.py): single-arm V pi L = K1*g/f. .521 V cm; the kit's own figure is 9 % better

@@ -1,2 +1,0 @@
-"""quick look: eic.py without the ground meshes (seconds instead of minutes). Writes out/cells.gds. cells_only.py"""
-s = open("eic.py").read(); i = s.index("# ================================================================ ground system"); __file__ = __import__("os").path.abspath("eic.py"); exec(compile(s[:i], "eic.py", "exec")); ly.write(OUT+"/cells.gds"); print("cells written", [(k, z["RE"], z.get("cxl"), z["CZ"]) for k, z in enumerate(CELL[:NS])], "replica RE", R.get("RTH"), "termination", R["RI"])

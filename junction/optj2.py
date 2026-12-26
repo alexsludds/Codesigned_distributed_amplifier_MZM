@@ -1,4 +1,4 @@
-"""Junction optimisation for the version 5 driver. The score is linear in the logs of the junction properties; its slopes were measured on the transistor-level link (sim/jsens.py).
+"""Junction optimisation. The score is linear in the logs of the junction properties; its slopes were measured on the transistor-level link.
 optj2.py TAG SEED GENS   env W, HS (rib width, slab, um), NIMP 1|2 (body implants per polarity), SK SR SC SL slopes per ln k, ln Rs, ln C, dB/cm"""
 from optj import *; import optj
 E_ = lambda n, d: float(os.environ.get(n, d)); SK, SR, SC, SL = E_("SK", 2.19), E_("SR", -.29), E_("SC", -.12), E_("SL", -.55); NI_ = int(E_("NIMP", 2)); K0J = dict(k=.1163, Rs=5.94, C=93., loss=2.13)          # reference: the version 4 junction on this scale, set by __main__ of cmpj

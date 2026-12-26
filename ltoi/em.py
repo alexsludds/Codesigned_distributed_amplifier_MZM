@@ -3,7 +3,7 @@ Cross-section (PIC frame, y across): ground | far gap G | rail S+ (-68) | gap g 
 so opposite rail voltages give opposite fields in the two arms (push-pull). z = 0 is the top of the buried oxide.
 Stack: 7 um oxide on silicon; LT slab .12, ridge .18 (ltoi300 kit). Assumed, not in the kit: .9 um gold as in lnoi400, M1 on the slab level (this height reproduces the V pi L and the index match of the kit), M2 1 um above M1."""
 import sys, os, numpy as np, scipy.sparse as sp, scipy.sparse.linalg as sla
-H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H+"/v4/em"); from ms2d import grid
+H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H+"/../em"); from ms2d import grid
 E0, MU0, C0 = 8.854e-12, 4e-7*np.pi, 2.998e8
 ZM1, ZM2, ZTOP, SIG, YR, YE = (.12, 1.02), (2., 2.9), 3.2, 4.1e7, 68., 13.5          # YE: rail edge on the light side, measured from the pillar centre
 ERLT, WR, YOUT = 42., 2.5, 400.

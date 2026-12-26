@@ -37,7 +37,7 @@ while xe-(k+1)*PER > xh:
     x0 = xe-(k+1)*PER; k += 1; la = round(PER*F(x0+PER/2)); la = min(la, 46)
     if la < 14 or abs(x0+PER/2-va) < 27+la/2-4: continue
     ACT.append((x0+(PER-la)/2, x0+(PER+la)/2))
-J = json.load(open(H+"/../junction/family5.json"))["recipe"]                   # implant mask edges from the junction optimisation (um from the rib centre)
+J = json.load(open(H+"/../junction/junction.json"))["recipe"]                   # implant mask edges from the junction optimisation (um from the rib centre)
 ACT.sort(); xj0, xj1 = ACT[0][0], ACT[-1][1]; BLK = [[ACT[0][0], ACT[0][1]]]
 for a, b in ACT[1:]:
     if a-BLK[-1][1] > 130: BLK.append([a, b])
@@ -47,7 +47,7 @@ for s in (1, -1):
     rect("core", xj0-10, s*YA-W/2, xj0+1, s*YA+W/2); rect("core", xj1-1, s*YA-W/2, xj1+10, s*YA+W/2)
     rect("slab", xj0-1, Y(7.8), xj1+1, Y(16.2)); rect("core", xj0-1, s*YA-W/2, xj1+1, s*YA+W/2)          # partial-etch rib all the way; only the implants stop at the stations
     for a, sg in ((xj0-1, -1), (xj1+1, 1)): poly("slab", [(a, s*YA-4.2), (a, s*YA+4.2), (a+sg*25, s*YA+W/2), (a+sg*25, s*YA-W/2)])              # rib to strip, 25 um
-    # stepped slab: thin next to the rib, intermediate from d1 and full height from d2 off the rib edge (thicknesses and distances: junction/family5.json); u = distance from the rib centre towards the rail
+    # stepped slab: thin next to the rib, intermediate from d1 and full height from d2 off the rib edge (thicknesses and distances: junction/junction.json); u = distance from the rib centre towards the rail
     U = lambda u: s*YA+s*u
     for q in (1, -1):
         rect("slab2", xj0-1, U(q*(W/2+J['d1'])), xj1+1, U(q*4.2)); rect("core", xj0-1, U(q*(W/2+J['d2'])), xj1+1, U(q*4.2))

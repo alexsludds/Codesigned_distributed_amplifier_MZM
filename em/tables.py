@@ -1,7 +1,6 @@
 """Line tables with the EIC above: tables.py NAME... -> data/env_NAME.json (list over rail width: L, C0, Ctop, Cstem, Rdc, R30, Ce, Le)"""
 from gap import *; f0 = 30e9
 CF = dict(  # gap, ground slot, undercut, relative permittivity of the EIC substrate
- old_span=(40., (40., 97.), True, 11.7), old_span_si=(40., (40., 97.), False, 11.7), old_head=(40., (68., 68.01), False, 11.7),
  head=(15., (68., 68.01), False, 11.7), headu=(15., (68., 68.01), True, 11.7), headv=(15., (45., 95.), False, 11.7), headvu=(15., (45., 95.), True, 11.7),
  span=(15., (15., 150.), True, 1.), span_si=(15., (15., 150.), False, 1.), spans=(15., (15., 150.), True, 11.7), spans_si=(15., (15., 150.), False, 11.7))
 def one(j):
